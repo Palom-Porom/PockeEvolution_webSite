@@ -47,8 +47,6 @@ export async function loadEvolution(query) {
 }
 
 export async function loadPokemonNames() {
-  const data = await getJSON(
-    '${API}/pokemon-species/?limit=10000'
-  );
+  const data = await getJSON(`${API}/pokemon-species/?limit=10000`);
   return data.results.map(item => item.name);
 }
