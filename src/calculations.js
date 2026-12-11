@@ -35,8 +35,7 @@ export function nameOf(pokemon) {
   return pokemon.name.charAt(0).toUpperCase() + pokemon.name.slice(1);
 }
 
-// Краткое описание наиболее распространённых условий эволюции.
-// Для сложных условий показываем ссылку на исходные данные в README.
+
 export function conditionText(details) {
   if (!details.length) return 'Условия не указаны';
   return [...new Set(details.map(d => {

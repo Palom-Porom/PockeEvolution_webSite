@@ -1,7 +1,7 @@
 const API = 'https://pokeapi.co/api/v2';
 const cache = new Map();
 
-// Запоминаем запросы, чтобы повторный выбор семьи не загружал всё заново.
+
 async function getJSON(url) {
   if (!cache.has(url)) {
     const request = fetch(url).then(response => {
@@ -19,7 +19,7 @@ async function getJSON(url) {
   }
 }
 
-// Превращаем узел API в узел нашего дерева, рекурсивно загружая потомков.
+
 async function loadNode(link) {
   const species = await getJSON(link.species.url);
   const variety = species.varieties.find(item => item.is_default);
@@ -44,4 +44,11 @@ export async function loadEvolution(query) {
   if (!species.evolution_chain) throw new Error('Для этого вида нет данных об эволюции.');
   const chain = await getJSON(species.evolution_chain.url);
   return { tree: await loadNode(chain.chain), searchedId: species.id };
+}
+
+export async function loadPokemonNames() {
+  const data = await getJSON(
+    '${API}/pokemon-species/?limit=10000'
+  );
+  return data.results.map(item => item.name);
 }
